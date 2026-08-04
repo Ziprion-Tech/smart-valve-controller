@@ -1,0 +1,26 @@
+[Unit]
+Description=Smart Valve Controller Edge Gateway
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/smart-valve-controller/edge
+ExecStart=/opt/smart-valve-controller/edge/venv/bin/python edge_gateway.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Environment
+EnvironmentFile=/opt/smart-valve-controller/edge/.env
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/smart-valve
+
+[Install]
+WantedBy=multi-user.target

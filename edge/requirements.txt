@@ -1,0 +1,24 @@
+# Smart Valve Controller - Edge Gateway (Raspberry Pi 5)
+# Core
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Modbus Communication
+pymodbus==3.6.2
+pyserial==3.5
+
+# GPIO and Sensors
+RPi.GPIO==0.7.1
+adafruit-circuitpython-dht==1.4.4
+spidev==3.6
+
+# HTTP Client (for server communication)
+httpx==0.25.2
+websockets==12.0
+
+# Configuration
+python-dotenv==1.0.0
+pydantic==2.5.3
+
+# Logging
+python-json-logger==2.0.7

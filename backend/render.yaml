@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: smart-valve-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DEBUG
+        value: false
+      - key: APP_NAME
+        value: Smart Valve Controller
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./data/scada.db
+      - key: CORS_ORIGINS
+        value: ["https://smart-valve-controller.vercel.app", "http://localhost:3000"]
+    healthCheckPath: /api/health
+    autoDeploy: true

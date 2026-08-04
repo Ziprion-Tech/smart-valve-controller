@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "name": "smart-valve-controller",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "installCommand": "npm install",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://smart-valve-api.onrender.com/api/$1"
+    },
+    {
+      "source": "/ws/(.*)",
+      "destination": "wss://smart-valve-api.onrender.com/ws/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ]
+}
