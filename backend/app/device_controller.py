@@ -218,6 +218,14 @@ class PumpController:
             "last_stop_time": self.last_stop_time.isoformat() if self.last_stop_time else None
         }
     
+    def cleanup(self):
+        """Release GPIO on shutdown, leaving the pump relay de-energised (pump off)"""
+        if GPIO_AVAILABLE:
+            try:
+                GPIO.output(self.relay_pin, GPIO.LOW)
+            except Exception as e:
+                logger.error(f"Pump GPIO cleanup error: {e}")
+
     def update_pressure(self, pressure_psi: float):
         """Update current pressure for safety interlock"""
         self._current_pressure = pressure_psi
