@@ -248,3 +248,10 @@ sudo systemctl start smart-valve.service
 - All commands logged with user attribution
 - Role-based access control (Admin, Operator, Viewer)
 - Telegram alerts for critical events
+
+---
+
+## Credits
+
+**Developed by [Ziprion](https://ziprion.com)** — Kolkata, India  
+📩 support@ziprion.com · 🌐 [ziprion.com](https://ziprion.com)
